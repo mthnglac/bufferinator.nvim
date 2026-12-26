@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="A robot behind a list of buffers, two of them crossed out">
+  <defs>
+    <clipPath id="tile"><rect width="256" height="256" rx="56"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="#282828"/>
+    <!-- the robot: antenna, ears, head, visor, eye -->
+    <path d="M128 52V30" stroke="#a89984" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="128" cy="26" r="9" fill="#fb4934"/>
+    <rect x="54" y="82" width="148" height="34" rx="10" fill="#7c6f64"/>
+    <rect x="68" y="48" width="120" height="112" rx="26" fill="#a89984"/>
+    <rect x="80" y="76" width="96" height="34" rx="17" fill="#1d2021"/>
+    <circle cx="150" cy="93" r="15" fill="#fb4934" opacity=".35"/>
+    <circle cx="150" cy="93" r="9" fill="#fb4934"/>
+    <!-- the buffers -->
+    <rect x="36" y="132" width="184" height="150" rx="16" fill="#3c3836" stroke="#fe8019" stroke-width="8"/>
+    <g stroke-width="12" stroke-linecap="round" fill="none">
+      <path d="M64 164h84" stroke="#83a598" opacity=".5"/>
+      <path d="M64 196h84" stroke="#b8bb26"/>
+      <path d="M64 228h84" stroke="#d3869b" opacity=".5"/>
+      <g stroke="#fb4934" stroke-width="9">
+        <path d="M178 156l16 16M194 156l-16 16M178 220l16 16M194 220l-16 16"/>
+      </g>
+      <path d="M176 196l8 8 13-15" stroke="#b8bb26" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

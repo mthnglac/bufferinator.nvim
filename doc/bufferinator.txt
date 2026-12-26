@@ -33,6 +33,20 @@ MENU OPTIONS
     4. Close all buffers except current
     5. Close all buffers (including current)
 
+    Buffers with unsaved changes stay open, and a message names them. "Hidden"
+    means that no window shows the buffer, in any tab page.
+
+==============================================================================
+OPTIONS
+
+    keymap (string): Key that opens the menu (default: "<C-q>")
+    disable_keymaps (boolean): Set no key, only the command (default: false)
+
+==============================================================================
+COMMANDS
+
+    :BufferinatorMenu    Opens the menu.
+
 ==============================================================================
 API
 

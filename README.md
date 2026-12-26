@@ -1,75 +1,69 @@
-# Bufferinator.nvim
+<div align="center">
 
-> Epic, humorous, and modern buffer management plugin for Neovim — nuke, blast, or yeet your buffers with style!
+<img src="assets/icon.svg" width="140" alt="">
 
----
+# bufferinator.nvim
+
+Nuke, blast or yeet your buffers with style.
+
+[![CI](https://github.com/mthnglac/bufferinator.nvim/actions/workflows/ci.yml/badge.svg)](https://github.com/mthnglac/bufferinator.nvim/actions/workflows/ci.yml) [![Neovim 0.11+](https://img.shields.io/badge/Neovim-0.11%2B-57A143?logo=neovim&logoColor=white)](https://neovim.io) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+</div>
+
+Forty open files, and you need one of them. Press `<C-q>`, press a number, done.
+
+![A floating menu over the code with five numbered actions, from closing hidden buffers to closing all](assets/menu.png)
 
 ## Features
 
-- 🧨 Dynamic floating menu with border for buffer actions
-- 🚀 Close hidden buffers, current buffer, all except current, or all buffers
-- 🎛️ Easily overridable keymap and options (default: `<C-q>`)
-- 🧩 Optionally disable built-in keymaps and use only the `:BufferinatorMenu` command
-- 📝 LuaDoc-style API documentation & Neovim help file (`:help bufferinator`)
-- 🧪 Automated tests with plenary.nvim
-- 🪶 No runtime plugin dependencies (except for tests)
-- ⚖️ MIT License
-
----
+- **One key, one number.** The menu shows what each number does, so there is nothing to remember.
+- **Keep what you see.** Close the buffers no window shows and leave your layout alone.
+- **Never loses work.** Buffers with unsaved changes stay open, and a message names them.
+- **Start over.** Close everything except the current buffer, or everything.
+- **Your key, or none.** Change it, or turn it off and use `:BufferinatorMenu`.
+- No dependencies.
 
 ## Installation
 
-**With [lazy.nvim](https://github.com/folke/lazy.nvim):**
+Needs Neovim 0.11 or later. With [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 {
-  "mthnglac/bufferinator.nvim",
-  config = function() require("bufferinator").setup() end -- or use `config = true`
+	"mthnglac/bufferinator.nvim",
+	opts = {},
 }
 ```
 
----
+## The menu
 
-## Configuration & Usage
+| Key | |
+|---|---|
+| `1` | cancel |
+| `2` | close hidden buffers: those no window shows, in any tab |
+| `3` | close the current buffer |
+| `4` | close all buffers except the current one |
+| `5` | close all buffers |
+| `q` / `<Esc>` / `<C-c>` | cancel |
+
+`:BufferinatorMenu` opens it as well.
+
+## Options
+
+The defaults:
 
 ```lua
 require("bufferinator").setup({
-  -- Default keymap to open the menu (normal mode)
-  keymap = "<C-q>",
-
-  -- Set to true to disable built-in keymaps
-  -- Only use the :BufferinatorMenu command or your own keymap
-  disable_keymaps = false,
+	keymap = "<C-q>", -- opens the menu, in normal mode
+	disable_keymaps = false, -- true: set no key, only the command
 })
-
--- Example: set your own keymap to open the menu via the command
--- vim.keymap.set("n", "<leader>bm", function() vim.cmd("BufferinatorMenu") end)
 ```
 
----
+`:help bufferinator` has all of this inside Neovim.
 
-## Bufferinator Menu Options
+## Tests
 
-1. Cancel the action
-2. Close hidden buffers
-3. Close current buffer
-4. Close all buffers except current
-5. Close all buffers (including current)
+```sh
+nvim --headless --cmd "set rtp+=." -c "PlenaryBustedDirectory tests/"
+```
 
----
-
-## Commands
-
-- `:BufferinatorMenu` — Open the Bufferinator floating menu
-
----
-
-## Documentation
-
-- `:help bufferinator` for full help and usage details.
-
----
-
-## License
-
-MIT
+They need [plenary.nvim](https://github.com/nvim-lua/plenary.nvim); the plugin itself has no dependencies.
