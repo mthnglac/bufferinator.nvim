@@ -1,5 +1,4 @@
---- Bufferinator buffer actions
--- @module bufferinator.actions
+-- What the numbers in the menu do. Buffers with unsaved changes always stay open, and a message names them.
 
 local M = {}
 
@@ -9,6 +8,8 @@ end
 
 --- Whether closing the buffer would lose work. Terminals and plugin windows can be "modified" too, but there
 -- is nothing to save in them.
+---@param buf integer
+---@return boolean
 local function is_unsaved(buf)
   return vim.bo[buf].modified and vim.tbl_contains({ "", "acwrite" }, vim.bo[buf].buftype)
 end
@@ -19,6 +20,8 @@ local function name_of(buf)
 end
 
 --- Closes the loaded buffers that `matches` returns true for. Buffers with unsaved changes stay open.
+---@param matches fun(buf: integer): boolean
+---@param message string shown when every one of them could be closed
 local function close(matches, message)
   local kept = {}
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
@@ -38,14 +41,18 @@ local function close(matches, message)
   end
 end
 
---- Close all buffers that no window shows, in any tab page.
+--- Closes all buffers that no window shows, in any tab page. Your layout stays as it is.
+--- Buffers with unsaved changes stay open, and a message names them.
+---@see bufferinator.actions.close_other_buffers
 function M.close_hidden_buffers()
   close(function(buf)
     return #vim.fn.win_findbuf(buf) == 0
   end, "Hidden buffers closed")
 end
 
---- Close all buffers except the current one.
+--- Closes all buffers except the current one, and with them the windows that show them.
+--- Buffers with unsaved changes stay open, and a message names them.
+---@see bufferinator.actions.close_hidden_buffers to keep what other windows show
 function M.close_other_buffers()
   local current_buf = vim.api.nvim_get_current_buf()
   close(function(buf)
@@ -53,14 +60,16 @@ function M.close_other_buffers()
   end, "Other buffers closed")
 end
 
---- Close all buffers, including the current one.
+--- Closes all buffers, the current one too. An empty one is left, since Nvim always shows a buffer.
+--- Buffers with unsaved changes stay open, and a message names them.
 function M.close_all_buffers()
   close(function()
     return true
   end, "All buffers closed")
 end
 
---- Close the current buffer.
+--- Closes the current buffer and its windows, like `:bdelete`. With unsaved changes it stays open, and a
+--- message says so; `:bdelete!` throws them away.
 function M.close_current_buffer()
   local buf = vim.api.nvim_get_current_buf()
   if is_unsaved(buf) then

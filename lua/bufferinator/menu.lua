@@ -1,11 +1,11 @@
---- Bufferinator menu module
--- @module bufferinator.menu
+-- The floating menu.
 local actions = require("bufferinator.actions")
 
 local M = {}
 
---- Open the Bufferinator floating menu.
--- Shows buffer management options in a floating window.
+--- Opens the menu in the middle of the screen: a number runs its action, `q`, `<Esc>` and `<C-c>` cancel.
+--- This is what the key and `:BufferinatorMenu` do.
+---@see bufferinator.actions
 function M.open()
 	local menu = {
 		{
