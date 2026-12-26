@@ -3,8 +3,9 @@ local actions = require("bufferinator.actions")
 
 local M = {}
 
---- Opens the menu in the middle of the screen: a number runs its action, `q`, `<Esc>` and `<C-c>` cancel.
---- This is what the key and `:BufferinatorMenu` do.
+--- Opens the menu in the middle of the screen. A number runs its action right away, without `<CR>`; `q`, `<Esc>`
+--- and `<C-c>` cancel. The key from `setup` and `:BufferinatorMenu` do the same.
+---@see bufferinator.setup for what the numbers do
 ---@see bufferinator.actions
 function M.open()
 	local menu = {
