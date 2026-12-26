@@ -40,6 +40,8 @@ function M.open()
 	local height = #lines + 2
 
 	local buf = vim.api.nvim_create_buf(false, true)
+	-- Without a name, a tabline shows "[No Name]" while the menu is open.
+	vim.api.nvim_buf_set_name(buf, ("bufferinator://%d/menu"):format(buf))
 	vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
 	vim.bo[buf].modifiable = false
 	vim.bo[buf].buftype = "nofile"
