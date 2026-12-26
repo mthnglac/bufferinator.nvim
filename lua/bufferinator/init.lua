@@ -24,9 +24,9 @@ local M = {}
 ---@param opts? bufferinator.Options what is left out keeps its default
 ---@see bufferinator.menu.open
 function M.setup(opts)
-	opts = vim.tbl_deep_extend("force", {}, default_opts, opts or {})
-	if not opts.disable_keymaps then
-		keymaps.setup_keymaps(opts, menu.open)
+	local options = vim.tbl_deep_extend("force", {}, default_opts, opts or {}) --[[@as table]]
+	if not options.disable_keymaps then
+		keymaps.setup_keymaps(options, menu.open)
 	end
 	commands.setup_commands()
 end
